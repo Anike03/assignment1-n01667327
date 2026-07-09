@@ -1,5 +1,5 @@
 resource "azurerm_postgresql_flexible_server" "pg_server" {
-  name                          = lower("pg-${var.name_prefix}-${var.humber_id}")
+  name                          = "pg-7327-n01667327-final"
   resource_group_name           = var.resource_group_name
   location                      = var.location
   version                       = "13"
@@ -10,6 +10,7 @@ resource "azurerm_postgresql_flexible_server" "pg_server" {
   backup_retention_days         = 7
   geo_redundant_backup_enabled  = false
   public_network_access_enabled = true
+  zone                          = "1"
   tags                          = var.tags
 }
 
